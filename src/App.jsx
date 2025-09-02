@@ -1,11 +1,24 @@
-import { Button } from "@/components/ui/button"
- 
+
+import './App.css'
+import { Button } from './components/ui/button'
+import { Navigate, Outlet } from 'react-router-dom'
+import { useUser } from '@clerk/clerk-react'
+
+
 function App() {
+  const {user,isLoaded,isSignedIn}=useUser();
+
+  if(!isSignedIn&&isLoaded)
+  {
+    return <Navigate to={'/auth/sign-in'} />
+  }
+
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center">
-      <Button>Follow Me</Button>
-    </div>
+    <>
+    <Headers/>
+      <Outlet/>
+    </>
   )
 }
- 
+
 export default App
