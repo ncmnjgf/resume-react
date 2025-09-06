@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import {PlusSquare} from 'lucide-react'
 import { Input } from "@/components/ui/input"
+import { v4 as uuidv4 } from 'uuid';
 import {
   Dialog,
   DialogContent,
@@ -13,6 +14,11 @@ import { Button } from '../../components/ui/button';
 const AddResume = () => {
 
     const [openDialog,setOpenDialog] = useState(false);
+    const [resumeTitled,setResumeTitle] = useState();
+    const onCreate = ()=>{
+      const uuid = uuidv4();
+      console.log(setResumeTitle,uuid)
+    }
 
   return (
     <div>
@@ -28,11 +34,13 @@ const AddResume = () => {
       <DialogTitle>Create New Resume</DialogTitle>
       <DialogDescription>
         <p>Add title for Your Resume </p>
-         <Input className='mt-2' placeholder = "Ex.Full Stack resume"/>
+         <Input className='mt-2' placeholder = "Ex.Full Stack resume"
+         onChange = {(e)=>setResumeTitle(e.target.val)}
+         />
       </DialogDescription>
       <div className='flex justify-end gap-5 '>
         <Button variant="ghost" onClick={()=>setOpenDialog(false)}>Cancel</Button>
-        <Button>Create</Button>
+        <Button diabled = {!resumeTitled}onClick = {()=>onCreate()}>Create</Button>
       </div>
     </DialogHeader>
   </DialogContent>
